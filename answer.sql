@@ -1,0 +1,50 @@
+-- Week 8 Assignment: MySQL Database Backup using mysqldump
+
+-- =====================================================
+-- Question 1: Creating a Complete Database Backup
+-- =====================================================
+-- Command (run in the system terminal, not inside MySQL):
+--
+--   mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation:
+--   mysqldump    : MySQL utility that exports a database as SQL statements
+--   -u root      : connect using the MySQL user "root"
+--   -p           : prompt for the password (the password is not typed in the command)
+--   sales        : the database to back up
+--   >            : redirect the output into a file
+--   sales_backup.sql : the file where the backup is saved
+--
+-- Why regular backups are important:
+--   Backups protect data against accidental deletion, hardware failure,
+--   corruption, cyber attacks, and failed updates. They allow the database
+--   to be restored quickly (disaster recovery) and can be created before
+--   major changes so we can roll back if something goes wrong.
+
+-- =====================================================
+-- Question 2: Backing Up All Databases
+-- =====================================================
+-- Command (run in the system terminal):
+--
+--   mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation:
+--   --all-databases : exports every database on the MySQL server
+--   -u root -p      : use the root user and prompt for the password
+--   > all_databases_backup.sql : saves the backup to this file
+--
+-- Why backing up all databases is important before a migration:
+--   A server migration can fail or lose data. A full backup guarantees that
+--   every database, table, and record can be restored on the new server (or
+--   on the old one if the migration must be reversed). It also ensures that
+--   no database is forgotten during the move.
+
+-- =====================================================
+-- Question 3: Data-only backup (see note below)
+-- =====================================================
+-- Command (backs up only the data, without table structures):
+--
+--   mysqldump -u root -p --no-create-info sales > sales_data_only.sql
+--
+-- Explanation:
+--   --no-create-info : skips CREATE TABLE statements and exports only INSERT statements
